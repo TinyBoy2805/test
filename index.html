@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ielts</title>
+<style>
+    *
+    {
+        padding: 0;
+        margin: 0;
+        box-sizing: border-box;
+    }
+    body {
+        font-family: 'Inter', Arial, sans-serif;
+        background: linear-gradient(135deg, #e0e7ff 0%, #f5f5f5 100%);
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        height: 100vh;
+    }
+    .audio-player {
+        background: #fff;
+        padding: 36px 28px;
+        border-radius: 18px;
+        box-shadow: 0 6px 24px rgba(60, 72, 88, 0.12);
+        text-align: center;
+        width: 340px;
+        position: relative;
+        overflow: hidden;
+    }
+    .audio-player::before {
+        content: "";
+        position: absolute;
+        top: -40px;
+        right: -40px;
+        width: 100px;
+        height: 100px;
+        background: radial-gradient(circle, #6366f1 40%, transparent 70%);
+        opacity: 0.18;
+        z-index: 0;
+    }
+    .audio-player h2 {
+        margin-bottom: 18px;
+        font-size: 1.5rem;
+        color: #3730a3;
+        letter-spacing: 0.5px;
+        font-weight: 600;
+        z-index: 1;
+        position: relative;
+    }
+    .audio-player audio {
+        width: 100%;
+        margin-bottom: 18px;
+        outline: none;
+        border-radius: 8px;
+        background: #eef2ff;
+        box-shadow: 0 1px 4px rgba(99,102,241,0.08);
+        z-index: 1;
+        position: relative;
+    }
+    .wave {
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        margin-bottom: 18px;
+        z-index: 1;
+        position: relative;
+    }
+    .wave span {
+        display: block;
+        width: 6px;
+        height: 18px;
+        margin: 0 2px;
+        background: #6366f1;
+        border-radius: 3px;
+        /* animation: wave 1.2s infinite ease-in-out; */
+    }
+    .wave.active span {
+        animation: wave 1.2s infinite ease-in-out;
+    }
+    .wave span:nth-child(2) { animation-delay: 0.2s; }
+    .wave span:nth-child(3) { animation-delay: 0.4s; }
+    .wave span:nth-child(4) { animation-delay: 0.6s; }
+    .wave span:nth-child(5) { animation-delay: 0.8s; }
+
+    @keyframes wave {
+        0%, 100% { height: 18px; }
+        50% { height: 32px; background: #818cf8; }
+    }
+</style>
+</head>
+
+<body>
+    <div class="audio-player">
+        <h2>Audio Player</h2>
+        <div class="wave" id="wave">
+            <span></span><span></span><span></span><span></span><span></span>
+        </div>
+        <audio id="player" controls>
+            <source src="myvoice.wav" type="audio/wav">
+            Your browser does not support the audio element.
+        </audio>
+    </div>
+<script>
+const audio = document.getElementById('player');
+const wave = document.getElementById('wave');
+
+audio.addEventListener('play', () => {
+    wave.classList.add('active');
+});
+audio.addEventListener('pause', () => {
+    wave.classList.remove('active');
+});
+audio.addEventListener('ended', () => {
+    wave.classList.remove('active');
+});
+</script>
+</body>
+</html>
